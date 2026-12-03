@@ -1,0 +1,27 @@
+# 
+# Banco de Dados 2026
+# Demo API
+#
+# Authors: 
+#   José D'Abruzzo Pereira <josep@dei.uc.pt>
+version: '1'
+
+services:
+  db:
+    build: ./postgresql
+    container_name: db_unioeste
+    expose:
+      - "5432"
+    ports:
+      - "5433:5432"
+  web:
+    build: ./python
+    container_name: api
+    volumes:
+      - "./python/app:/app"
+    expose:
+      - "5000"
+    ports:
+      - "8080:5000"
+    depends_on:
+      - db
