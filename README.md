@@ -29,7 +29,7 @@ To execute this project using Docker, it is required to have installed:
 
 
 To start this demo with run the script (e.g. [`./docker-compose-python-psql.sh`](docker-compose-python-psql.sh)) to have both the server and the database running.
-This script uses `docker-compose` and follows the configurations available in [`docker-compose-python-psql.yml`](docker-compose-python-psql.yml)).
+This script uses `docker compose` and follows the configurations available in [`docker-compose-python-psql.yml`](docker-compose-python-psql.yml)).
 
 The folder [`app`](python/app) is mapped into the container. 
 You can modify the contents and the server will update the sources without requiring to rebuild or restart the container.
@@ -39,5 +39,5 @@ You can modify the contents and the server will update the sources without requi
 
 ## Authors
 
-* DB 2024 Team
+* DB 2026 Team
 * University of Coimbra
