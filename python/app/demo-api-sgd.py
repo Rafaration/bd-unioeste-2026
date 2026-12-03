@@ -1,7 +1,7 @@
 ##
 ## =============================================
 ## ============== Banco de Dados ===============
-## ============= UNIOESTE / UC 2026 ============
+## ============= UC / UNIOESTE 2026 ============
 ## =============================================
 ## =================== Demo ====================
 ## =============================================
@@ -220,10 +220,10 @@ def update_departments():
 ##########################################################
 
 def db_connection():
-    # NOTE: change the host to "db" if you are running as a Docker container
+    # NOTE: change the host to "localhost" if you are not running as a Docker container
     db = psycopg2.connect(user = "aulaspl",
                             password = "aulaspl",
-                            host = "localhost", #"db",
+                            host = "bd", #"localhost",
                             port = "5432",
                             database = "dbfichas")
     return db
@@ -258,6 +258,7 @@ if __name__ == "__main__":
 
     
     # NOTE: change to 5000 or remove the port parameter if you are running as a Docker container
+    # NOTE: change to 8080 if you are not running as a Docker container
     app.run(host="0.0.0.0", port=8080, debug=True, threaded=True)
 
 
