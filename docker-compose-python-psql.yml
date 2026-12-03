@@ -16,7 +16,7 @@ services:
       - "5433:5432"
   web:
     build: ./python
-    container_name: api
+    container_name: api_unioeste
     volumes:
       - "./python/app:/app"
     expose:

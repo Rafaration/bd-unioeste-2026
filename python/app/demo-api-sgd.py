@@ -223,7 +223,7 @@ def db_connection():
     # NOTE: change the host to "localhost" if you are not running as a Docker container
     db = psycopg2.connect(user = "aulaspl",
                             password = "aulaspl",
-                            host = "bd", #"localhost",
+                            host = "localhost", # "db_unioeste",
                             port = "5432",
                             database = "dbfichas")
     return db

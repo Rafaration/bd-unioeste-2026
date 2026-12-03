@@ -4,8 +4,8 @@
 # Trabalho Prático
 #
 
-image="bd-psql"
-container="db"
+image="bd-unioeste-psql"
+container="db_unioeste"
 
 
 

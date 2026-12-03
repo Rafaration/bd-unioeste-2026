@@ -6,9 +6,8 @@
 # Authors: 
 #   University of Coimbra
 
-image="bd-psql"
-container="db"
-
+image="bd-unioeste-psql"
+container="db_unioeste"
 
 
 docker stop $container
