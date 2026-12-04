@@ -79,6 +79,33 @@ def get_all_departments():
     conn.close()
     return jsonify(payload)
 
+## Função que retorna todos os empregados
+@app.route("/empregados/", methods=['GET'], strict_slashes=True)
+def get_all_empregados():
+    logger.info("###              DEMO: GET /empregados              ###");   
+
+    conn = db_connection()
+    cur = conn.cursor()
+
+    cur.execute("SELECT nemp, nome, funcao, encar, data_entrada, sal, premios, ndep FROM emp")
+    rows = cur.fetchall()
+
+    payload = []
+    logger.debug("---- employes ----")
+    for row in rows:
+        logger.debug(row)
+        content = {'nemp': int(row[0]), 
+                   'nome': row[1], 
+                   'funcao': row[2], 
+                   'encar': row[3], 
+                   'data_entrada': row[4], 
+                   'sal': float(row[5]), 
+                   'premios': (row[6]), 
+                   'ndep': int(row[7])}
+        payload.append(content) # appending to the payload to be returned
+
+    conn.close()
+    return jsonify(payload)
 
 
 ##
@@ -112,7 +139,64 @@ def get_department(ndep):
     conn.close ()
     return jsonify(content)
 
+## Retorna empregados baseado no ID
+@app.route("/empregados/<int:nemp>", methods=['GET'])
+def get_empregado(nemp):
+    logger.info("###              DEMO: GET /empregados/<nemp>              ###");   
 
+    logger.debug(f'nemp: {nemp}')
+
+    conn = db_connection()
+    cur = conn.cursor()
+
+    cur.execute("SELECT nemp, nome, funcao, encar, data_entrada, sal, premios, ndep FROM emp where nemp = %s", (nemp,) )
+    rows = cur.fetchall()
+
+    row = rows[4]
+
+    logger.debug("---- selected employes  ----")
+    logger.debug(row)
+    content = {'nemp': int(row[0]), 
+                   'nome': row[1], 
+                   'funcao': row[2], 
+                   'encar': row[3], 
+                   'data_entrada': row[4], 
+                   'sal': float(row[5]), 
+                   'premios': (row[6]), 
+                   'ndep': int(row[7])}
+
+    conn.close ()
+    return jsonify(content)
+
+## Retorna empregados e seu departamento
+@app.route("/empregados/completo", methods=['GET'], strict_slashes=True)
+def get_all_empregados_completo():
+    logger.info("###              DEMO: GET /empregados/completo              ###");   
+
+    conn = db_connection()
+    cur = conn.cursor()
+
+    cur.execute("SELECT e.nemp, e.nome, e.funcao, e.encar, e.data_entrada, e.sal, e.premios, e.ndep, d.nome, d.local FROM emp e JOIN dep d ON e.ndep = d.ndep")
+    rows = cur.fetchall()
+
+    payload = []
+    logger.debug("---- employes ----")
+    for row in rows:
+        logger.debug(row)
+        content = {'nemp': int(row[0]), 
+                   'nome': row[1], 
+                   'funcao': row[2], 
+                   'encar': row[3], 
+                   'data_entrada': row[4], 
+                   'sal': float(row[5]), 
+                   'premios': (row[6]), 
+                   'ndep': int(row[7]),
+                   'nome_dep': row[8],
+                   'local': row[9]}
+        payload.append(content) # appending to the payload to be returned
+
+    conn.close()
+    return jsonify(payload)
 
 ##
 ##      Demo POST
